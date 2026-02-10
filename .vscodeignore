@@ -1,0 +1,11 @@
+src/
+node_modules/
+.claude/
+.github/
+.gitignore
+tsconfig.json
+esbuild.mjs
+check-bundle.js
+out/debug-output.html
+*.vsix
+.vscode-test/
