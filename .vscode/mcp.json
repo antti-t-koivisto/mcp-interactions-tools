@@ -1,6 +1,6 @@
 {
   "servers": {
-    "option-picker": {
+    "interaction-tools": {
       "type": "stdio",
       "command": "node",
       "args": ["${workspaceFolder}/out/mcp-server.js"]

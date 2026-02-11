@@ -1,0 +1,27 @@
+Option Picker:
+
+Help me choose a CSS framework for a new project. The options are Tailwind, Bootstrap, Bulma, and Vanilla CSS.
+
+Confirmation:
+
+I want you to delete all .log files in this project. Ask me to confirm before doing anything destructive.
+
+Form Input:
+
+Help me scaffold a new Express API endpoint. Ask me for the route path, HTTP method, description, and whether it needs authentication.
+
+Rating:
+
+I just refactored the authentication module. Ask me to rate the result on quality, readability, and test coverage.
+
+Notification:
+
+Show me a success notification that the build completed with 42 tests passing.
+
+Ranking:
+
+I need to prioritize these tasks: write unit tests, fix login bug, update README, add dark mode, refactor database queries. Help me rank them.
+
+Table Review:
+
+Show me a table of these npm packages with their versions and let me select which ones to update: express 4.18, lodash 4.17, axios 1.6, zod 3.22, typescript 5.3

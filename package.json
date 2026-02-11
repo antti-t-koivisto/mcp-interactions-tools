@@ -1,51 +1,27 @@
 {
-  "name": "copilot-option-picker",
-  "displayName": "Copilot Interaction Tools",
-  "description": "Bundled MCP server that lets any Copilot agent present interactive choices to users via MCP elicitation",
-  "version": "0.10.0",
-  "publisher": "antti-koivisto",
+  "name": "copilot-interaction-tools",
+  "description": "MCP server with interactive tools for Copilot agents: option picker, confirmation dialogs, forms, ratings, notifications, ranking, and table review",
+  "version": "0.12.0",
   "license": "MIT",
   "repository": {
     "type": "git",
     "url": "https://github.com/AnttiKowormo/copilot-interaction-tools"
   },
-  "engines": {
-    "vscode": "^1.95.0"
+  "bin": {
+    "copilot-interaction-tools": "out/mcp-server.js"
   },
-  "categories": [
-    "AI",
-    "Chat"
+  "files": [
+    "out/mcp-server.js",
+    "out/mcp-server.js.map"
   ],
-  "activationEvents": [],
-  "main": "./out/extension.js",
-  "contributes": {
-    "mcpServerDefinitionProviders": [
-      {
-        "id": "option-picker.mcp",
-        "label": "Option Picker MCP Server"
-      }
-    ],
-    "commands": [
-      {
-        "command": "option-picker.reset",
-        "title": "Option Picker: Reset MCP Server"
-      }
-    ]
-  },
   "scripts": {
-    "vscode:prepublish": "npm run compile",
     "compile": "node esbuild.mjs",
-    "watch": "tsc -watch -p ./",
-    "pretest": "npm run compile && npm run lint",
+    "prepare": "node esbuild.mjs",
     "lint": "eslint src",
-    "test": "node ./out/test/runTest.js",
-    "build": "npm run compile && vsce package",
-    "install-local": "npm run build && node -e \"const fs = require('fs'); const file = fs.readdirSync('.').find(f => f.endsWith('.vsix')); require('child_process').execSync(`code --install-extension ${file} --force`, {stdio: 'inherit'});\"",
-    "uninstall-local": "code --uninstall-extension antti-koivisto.copilot-option-picker"
+    "test": "node test-tools.mjs"
   },
   "devDependencies": {
     "@types/node": "20.x",
-    "@types/vscode": "^1.95.0",
     "esbuild": "^0.27.3",
     "typescript": "^5.5.4"
   },

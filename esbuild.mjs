@@ -41,26 +41,13 @@ const appSdkBundle = loadAndTransformAppSdkBundle();
 
 // ─── Build ──────────────────────────────────────────────────────────────────
 
-const shared = {
+// MCP server (standalone Node.js process, spawned via stdio)
+await esbuild.build({
   bundle: true,
   platform: 'node',
   target: 'es2022',
   sourcemap: true,
   minify: false,
-};
-
-// Extension entry point (runs in VS Code extension host)
-await esbuild.build({
-  ...shared,
-  entryPoints: ['src/extension.ts'],
-  outfile: 'out/extension.js',
-  format: 'cjs',
-  external: ['vscode'],
-});
-
-// MCP server (spawned as a child process by the extension)
-await esbuild.build({
-  ...shared,
   entryPoints: ['src/mcp-server.ts'],
   outfile: 'out/mcp-server.js',
   format: 'cjs',
