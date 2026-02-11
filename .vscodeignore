@@ -2,6 +2,7 @@ src/
 node_modules/
 .claude/
 .github/
+.vscode/
 .gitignore
 tsconfig.json
 esbuild.mjs

@@ -16,6 +16,44 @@ When installed, this extension registers an MCP server that exposes a single too
 
 ## Install
 
+### Option A: Local MCP server (recommended)
+
+No extension needed. Add the server to any project via `.vscode/mcp.json`:
+
+1. Build the server:
+   ```bash
+   git clone https://github.com/AnttiKowormo/copilot-interaction-tools.git
+   cd copilot-interaction-tools
+   npm install
+   npm run compile
+   ```
+
+2. Add `.vscode/mcp.json` to your project (or copy from this repo):
+   ```json
+   {
+     "servers": {
+       "option-picker": {
+         "type": "stdio",
+         "command": "node",
+         "args": ["/absolute/path/to/copilot-interaction-tools/out/mcp-server.js"]
+       }
+     }
+   }
+   ```
+
+3. Enable MCP Apps in your VS Code settings (`settings.json`):
+   ```json
+   {
+     "chat.mcp.apps.enabled": true
+   }
+   ```
+
+4. **Fully restart VS Code** (quit and reopen).
+
+### Option B: VS Code extension (VSIX)
+
+Installs globally — works in every workspace without per-project config:
+
 ```bash
 git clone https://github.com/AnttiKowormo/copilot-interaction-tools.git
 cd copilot-interaction-tools
@@ -25,21 +63,9 @@ npx @vscode/vsce package
 code --install-extension copilot-option-picker-*.vsix --force
 ```
 
-Then **fully restart VS Code** (not just reload).
+Then **fully restart VS Code**. You still need `chat.mcp.apps.enabled: true` in settings.
 
 ## Configuration
-
-### Enable MCP Apps
-
-MCP Apps must be enabled in VS Code for the inline UI to render. Add this to your VS Code settings (`settings.json`):
-
-```json
-{
-  "chat.mcp.apps.enabled": true
-}
-```
-
-After changing this setting, **fully restart VS Code** (quit and reopen). A window reload is not sufficient — the setting is read at initialization.
 
 ### Workspace instructions (recommended)
 
@@ -102,6 +128,11 @@ The extension uses **MCP Apps** to render an interactive HTML picker inline in C
 src/
   extension.ts     # VS Code extension entry — registers MCP server provider
   mcp-server.ts    # MCP server with blocking App tool + inline HTML UI
+.vscode/
+  mcp.json         # Local MCP server definition (Option A)
+  settings.json    # Enables MCP Apps rendering
+.github/
+  copilot-instructions.md  # Nudges agents to use the picker
 esbuild.mjs        # Build script — bundles both entry points, inlines SDK
 package.json       # Extension manifest with mcpServerDefinitionProviders
 ```
